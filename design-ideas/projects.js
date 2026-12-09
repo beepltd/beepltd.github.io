@@ -16,6 +16,9 @@
  *   link        URL (App Store, website…)
  *   linkLabel   Text for the link
  *   colour      Accent colour used by some designs
+ *   icon        Path to an app icon / logo image, e.g. "icons/beeply.png"
+ *               (square PNG, 512×512 works well). Leave empty for a
+ *               coloured placeholder with the project's initial.
  *   placeholder true = an example slot that you should replace
  */
 window.BEEP_PROJECTS = [
@@ -30,7 +33,8 @@ window.BEEP_PROJECTS = [
     outcome: "Accurate ridership data for school services at a fraction of the cost of a full ITSO scheme.",
     link: "mailto:contact@beepltd.com?subject=Beep%20Scholars",
     linkLabel: "Ask about Beep Scholars",
-    colour: "#f2b705"
+    colour: "#f2b705",
+    icon: ""
   },
   {
     title: "Beeply",
@@ -43,7 +47,8 @@ window.BEEP_PROJECTS = [
     outcome: "Passengers can check their pass from their pocket. It works with most UK smartcard passes.",
     link: "https://apps.apple.com/gb/app/beeply/id1544052023",
     linkLabel: "View on the App Store",
-    colour: "#2a9d8f"
+    colour: "#2a9d8f",
+    icon: ""
   },
   {
     title: "Your next project",
@@ -76,6 +81,19 @@ window.BEEP_PROJECTS = [
 ];
 
 /* Helper: render each project through a template function into an element. */
+/*
+ * Clients / partners logo strip (used by some designs).
+ * logo: path to an image (SVG or transparent PNG works best). Leave it
+ * empty to show a placeholder slot.
+ */
+window.BEEP_CLIENTS = [
+  { name: "Client logo", logo: "", placeholder: true },
+  { name: "Client logo", logo: "", placeholder: true },
+  { name: "Client logo", logo: "", placeholder: true },
+  { name: "Client logo", logo: "", placeholder: true },
+  { name: "Client logo", logo: "", placeholder: true }
+];
+
 window.renderProjects = function (selector, template) {
   var el = document.querySelector(selector);
   if (!el) return;
