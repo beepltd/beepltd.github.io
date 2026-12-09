@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beep — Idea 03 · Departure Board</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="projects.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d0d0d;color:#ddd;font-family:"IBM Plex Sans",sans-serif;line-height:1.6}
+a{color:inherit}
+.led{font-family:VT323,monospace;color:#ffb000;text-shadow:0 0 6px rgba(255,176,0,.6);letter-spacing:.04em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:12px;padding:24px 0}
+header .clock{margin-left:auto;font-size:28px}
+.board{background:#111;border:10px solid #222;border-radius:8px;box-shadow:inset 0 0 40px #000,0 20px 60px rgba(0,0,0,.6);padding:28px 32px;margin:40px 0;
+  background-image:radial-gradient(#1a1a1a 1px,transparent 1px);background-size:4px 4px}
+.hero h1{font-size:clamp(40px,7vw,92px);line-height:1}
+.hero .scroll{font-size:28px;overflow:hidden;white-space:nowrap;border-top:2px solid #222;margin-top:20px;padding-top:10px}
+.hero .scroll span{display:inline-block;padding-left:100%;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.intro{font-size:19px;max-width:720px;color:#bbb;margin:32px 0 64px}
+h2.sec{font-size:44px;margin:72px 0 0}
+table{width:100%;border-collapse:collapse;font-family:VT323,monospace;font-size:26px}
+th{text-align:left;color:#888;font-weight:400;font-size:18px;letter-spacing:.15em;border-bottom:2px solid #2a2a2a;padding:6px 10px}
+td{padding:10px;border-bottom:1px solid #1d1d1d;vertical-align:top;color:#ffb000;text-shadow:0 0 6px rgba(255,176,0,.5)}
+td.st{color:#3ddc84;text-shadow:0 0 6px rgba(61,220,132,.5)}
+tr.ph td{opacity:.35}
+tr.detail td{font-family:"IBM Plex Sans";font-size:15px;color:#bbb;text-shadow:none;padding:0 10px 22px}
+tr.detail a{color:#ffb000}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.services div{border:1px solid #2a2a2a;border-radius:6px;padding:20px}
+.services b{font-size:30px;display:block}
+.contact{text-align:center;padding:40px 0 80px}
+.contact a{font-size:clamp(30px,5vw,56px);text-decoration:none}
+footer{border-top:1px solid #222;padding:24px 0;color:#666;font-size:13px}
+@media(max-width:700px){.services{grid-template-columns:1fr}.hide-m{display:none}}
+</style></head><body>
+<div class="wrap">
+<header><span data-logo="#ffb000" data-size="30"></span><span class="led" style="font-size:32px">BEEP LTD</span><span class="led clock" id="clock">--:--</span></header>
+<div class="board hero"><h1 class="led">NOW BOARDING:<br>SEAMLESS TRANSPORT</h1>
+<div class="scroll led"><span>CALLING AT: SMARTCARDS · ITSO · NFC · MOBILE APPS · LOCAL AUTHORITIES · OPERATORS · PASSENGERS · PLYMOUTH UK ·</span></div></div>
+<p class="intro">Beep is a Plymouth software studio that builds the systems behind smoother journeys: smartcard readers, passenger apps and the data authorities rely on.</p>
+
+<h2 class="sec led">SERVICES</h2>
+<div class="services"><div><b class="led">ITSO / SMARTCARD</b>Read, validate and report on transport cards.</div><div><b class="led">MOBILE APPS</b>Native passenger and staff apps, including NFC.</div><div><b class="led">DATA</b>Ridership insight for local authorities.</div></div>
+
+<h2 class="sec led" id="work">DEPARTURES · PROJECTS</h2>
+<div class="board" style="margin-top:16px"><table><thead><tr><th>NO</th><th>PROJECT</th><th class="hide-m">FOR</th><th>STATUS</th></tr></thead><tbody id="projects"></tbody></table></div>
+
+<div class="contact" id="contact"><p class="led" style="font-size:24px;color:#888;text-shadow:none">ENQUIRIES · PLATFORM 1</p><a class="led" href="mailto:contact@beepltd.com">CONTACT@BEEPLTD.COM</a></div>
+<footer>© Beep Ltd · Registered in England and Wales · Company no. 09202235 · <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script>
+renderProjects('#projects', (p,i) => `
+<tr class="${p.placeholder?'ph':''}"><td>${String(i+1).padStart(2,'0')}</td><td>${p.title.toUpperCase()}</td><td class="hide-m">${(p.client||'').toUpperCase()}</td><td class="st">${p.placeholder?'TBC':'DEPARTED'}</td></tr>
+<tr class="detail ${p.placeholder?'ph':''}"><td></td><td colspan="3">${p.tagline}. ${p.outcome} ${p.link?`<a href="${p.link}">${p.linkLabel} →</a>`:''}</td></tr>`);
+const tick=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,10000);
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beep — Idea 02 · Transit Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="projects.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--line:#e4002b;--ink:#0b1f3a}
+body{font-family:"Nunito Sans",sans-serif;color:var(--ink);background:#fbfaf6;line-height:1.6}
+a{color:inherit}
+header{background:var(--ink);color:#fff;padding:20px 40px;display:flex;align-items:center;gap:14px}
+header b{font-size:22px;font-weight:900}header nav{margin-left:auto;display:flex;gap:10px}
+header nav a{text-decoration:none;font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;border:2px solid rgba(255,255,255,.3)}
+.hero{padding:96px 40px 64px 140px;position:relative;max-width:1100px}
+.hero h1{font-size:clamp(38px,5.5vw,72px);line-height:1.05;font-weight:900}
+.hero p{font-size:20px;max-width:620px;margin-top:20px;color:#3c4a5e}
+/* the route line */
+.route{position:relative;max-width:1100px;padding-left:140px}
+.route:before{content:"";position:absolute;left:62px;top:0;bottom:0;width:14px;background:var(--line);border-radius:7px}
+.stop{position:relative;padding:40px 40px 56px 0}
+.stop:before{content:"";position:absolute;left:-90px;top:44px;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--ink)}
+.stop h2{font-size:14px;text-transform:uppercase;letter-spacing:.15em;color:var(--line);font-weight:900}
+.stop h3{font-size:36px;font-weight:900;margin-bottom:16px}
+.services{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:10px 20px;font-weight:700}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.08),0 8px 24px rgba(11,31,58,.06)}
+.card .bar{height:10px}.card .in{padding:22px}
+.card .roundel{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:6px solid;font-weight:900;font-size:14px;margin-bottom:10px}
+.card h4{font-size:24px;font-weight:900}.card .tl{color:#3c4a5e;margin-bottom:12px}
+.card dl{font-size:14px}.card dt{font-weight:900;margin-top:8px}.card dd{color:#3c4a5e}
+.card a{display:inline-block;margin-top:14px;font-weight:900}
+.card.ph{opacity:.5;border:2px dashed #aab}
+.terminus:before{background:var(--ink)}
+.terminus a{color:var(--line);font-weight:900}
+footer{background:var(--ink);color:#c8d0dc;padding:32px 40px;font-size:13px}
+@media(max-width:700px){.hero{padding:64px 24px 32px 80px}.route{padding-left:80px}.route:before{left:28px}.stop:before{left:-64px}}
+</style></head><body>
+<header><span data-logo="#fff" data-size="30"></span><b>Beep</b><nav><a href="#work">Projects</a><a href="#contact">Contact</a></nav></header>
+<div class="hero"><h1>Your route to seamless transport.</h1><p>Beep builds software for operators, local authorities and passengers, from smartcard readers to the apps in your pocket. Based in Plymouth, UK.</p></div>
+<div class="route">
+  <div class="stop"><h2>Stop 1 · What we do</h2><h3>Services on this line</h3>
+    <div class="services"><span class="chip"><i style="background:#f2b705"></i>ITSO &amp; smartcards</span><span class="chip"><i style="background:#2a9d8f"></i>iOS &amp; Android apps</span><span class="chip"><i style="background:#e76f51"></i>NFC</span><span class="chip"><i style="background:#6c63ff"></i>Ridership data</span></div></div>
+  <div class="stop" id="work"><h2>Stop 2 · Projects</h2><h3>Case studies</h3><div class="cards" id="projects"></div></div>
+  <div class="stop terminus" id="contact"><h2>Terminus</h2><h3>Let's talk about your journey</h3><p>Email <a href="mailto:contact@beepltd.com">contact@beepltd.com</a></p></div>
+</div>
+<footer>© Beep Ltd · Registered in England and Wales · Company no. 09202235 · <a href="../privacy.html">Privacy</a></footer>
+<script>
+renderProjects('#projects', (p,i) => `
+<article class="card ${p.placeholder?'ph':''}"><div class="bar" style="background:${p.colour}"></div><div class="in">
+<span class="roundel" style="border-color:${p.colour}">${i+1}</span>
+<h4>${p.title}</h4><p class="tl">${p.tagline}</p>
+<dl><dt>Challenge</dt><dd>${p.problem}</dd><dt>Outcome</dt><dd>${p.outcome}</dd></dl>
+${p.link?`<a href="${p.link}">${p.linkLabel} →</a>`:''}</div></article>`);
+</script>
+</body></html>
