@@ -316,23 +316,25 @@ footer{border-top:1px solid #111;padding:32px 0;font-size:13px;color:#666;displa
 <script>
 (function(){
   var c=document.querySelector('.hero canvas.net');if(!c||!c.getContext)return;
-  var x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,pts=[],LINK=150,run=true,raf;
+  var x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,pts=[],LINK=190,GAP=130,run=true,raf;
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size(){
     var r=c.getBoundingClientRect(),sx=W?r.width/W:1,sy=H?r.height/H:1;W=r.width;H=r.height;
     pts.forEach(function(p){p.x*=sx;p.y*=sy;});
     c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.round(Math.max(18,Math.min(60,W*H/16000)));
-    while(pts.length<n)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15});
+    var n=Math.round(Math.max(10,Math.min(36,W*H/30000)));
+    var cols=Math.ceil(Math.sqrt(n*W/H)),rows=Math.ceil(n/cols);
+    while(pts.length<n){var k=pts.length;pts.push({x:(k%cols+.2+Math.random()*.6)*W/cols,y:(Math.floor(k/cols)+.2+Math.random()*.6)*H/rows,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15});}
     pts.length=n;
   }
   function draw(){
     x.clearRect(0,0,W,H);
     for(var i=0;i<pts.length;i++){
       var a=pts[i];
-      if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+      if(!still){var sp=Math.sqrt(a.vx*a.vx+a.vy*a.vy);if(sp>.18){a.vx*=.18/sp;a.vy*=.18/sp;}a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
       for(var j=i+1;j<pts.length;j++){
         var b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(!still&&d<GAP&&d>0){var f=.0015*(GAP-d)/d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
         if(d<LINK){x.strokeStyle='rgba(17,17,17,'+(.07*(1-d/LINK))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
       }
       x.fillStyle='rgba(17,17,17,.1)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.283);x.fill();
