@@ -203,7 +203,10 @@ a{color:inherit}
 nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;border-bottom:1px solid #111}
 nav .brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:-.02em;font-size:20px;text-decoration:none}
 nav ul{display:flex;gap:32px;list-style:none;font-size:14px}nav a{text-decoration:none}
-.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:120px 0 96px}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:120px 0 96px}
+.hero>*{position:relative;z-index:1}
+.hero>canvas.net{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;height:100%;pointer-events:none}
+html,body{overflow-x:clip}
 .hero h1{grid-column:1/11;font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.045em;font-weight:800}
 .hero h1 span{color:#e63312}
 .hero p{grid-column:7/13;font-size:20px;color:#444;margin-top:40px}
@@ -244,7 +247,7 @@ footer{border-top:1px solid #111;padding:32px 0;font-size:13px;color:#666;displa
 <ul><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></nav></header>
 
 <main>
-<div class="hero"><h1>Software that makes transport <span>seamless.</span></h1><p>We're a small team in Plymouth, UK, building mobile ticketing apps, passenger web portals, ITSO smartcard tools and passenger data for bus operators, local authorities and passengers.</p></div>
+<div class="hero"><canvas class="net" aria-hidden="true"></canvas><h1>Software that makes transport <span>seamless.</span></h1><p>We're a small team in Plymouth, UK, building mobile ticketing apps, passenger web portals, ITSO smartcard tools and passenger data for bus operators, local authorities and passengers.</p></div>
 
 <section id="work" aria-labelledby="work-h"><h2 class="label" id="work-h">Selected work</h2><div class="body">
 <article class="proj" id="intalink">
@@ -310,6 +313,39 @@ footer{border-top:1px solid #111;padding:32px 0;font-size:13px;color:#666;displa
 
 <footer><span>© Beep Ltd · Registered in England and Wales · Company no. 09202235<br>71 Vixen Tor Road, Tavistock, PL19 8GQ</span><a href="privacy.html">Privacy</a></footer>
 </div>
+<script>
+(function(){
+  var c=document.querySelector('.hero canvas.net');if(!c||!c.getContext)return;
+  var x=c.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2),W=0,H=0,pts=[],LINK=150,run=true,raf;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    var r=c.getBoundingClientRect(),sx=W?r.width/W:1,sy=H?r.height/H:1;W=r.width;H=r.height;
+    pts.forEach(function(p){p.x*=sx;p.y*=sy;});
+    c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.max(18,Math.min(60,W*H/16000)));
+    while(pts.length<n)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15});
+    pts.length=n;
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var a=pts[i];
+      if(!still){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
+      for(var j=i+1;j<pts.length;j++){
+        var b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<LINK){x.strokeStyle='rgba(17,17,17,'+(.07*(1-d/LINK))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+      }
+      x.fillStyle='rgba(17,17,17,.1)';x.beginPath();x.arc(a.x,a.y,1.6,0,6.283);x.fill();
+    }
+  }
+  function loop(){draw();if(run&&!still)raf=requestAnimationFrame(loop);}
+  size();loop();
+  var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){size();draw();},150);});
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){
+    var v=e[0].isIntersecting;if(v&&!run){run=true;loop();}else if(!v){run=false;cancelAnimationFrame(raf);}
+  }).observe(c);
+})();
+</script>
 <script>
   (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
   (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
